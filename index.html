@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do'konbot — Telegram'da do'kon oching</title>
+<meta name="description" content="Instagram va Telegram orqali sotadiganlar uchun: katalog, buyurtma, to'lov va mijozlar bazasi bir joyda. 10 daqiqada o'z Telegram-do'koningizni oching.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F8F7; --surface:#FFFFFF; --ink:#12262B; --muted:#4F6368;
+  --teal:#0B7A82; --teal-d:#075A60; --sun:#F4A62A; --line:#D5E0DE;
+  --head:'Bricolage Grotesque',Georgia,serif; --body:'Onest',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;letter-spacing:-.02em}
+h1{font-size:clamp(2.3rem,6vw,4rem);font-weight:800}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:700;margin-bottom:12px}
+h3{font-size:1.2rem;font-weight:700;margin-bottom:6px}
+p{max-width:62ch}
+header{padding:18px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-family:var(--head);font-weight:800;font-size:1.4rem;text-decoration:none;color:var(--teal-d)}
+nav a{margin-left:20px;text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--teal)}
+.btn{display:inline-block;background:var(--teal);color:#fff;padding:14px 26px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--teal)}
+.btn:hover{background:var(--teal-d);border-color:var(--teal-d)}
+.btn.alt{background:transparent;color:var(--teal-d)}
+.btn.alt:hover{background:var(--teal);color:#fff}
+
+.hero{padding:40px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero p{margin:20px 0 28px;font-size:1.15rem;color:var(--muted)}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.note{margin-top:16px;font-size:.92rem;color:var(--muted)}
+
+/* phone mockup */
+.phone{width:290px;margin:0 auto;background:var(--ink);border-radius:36px;padding:10px;box-shadow:0 30px 60px -20px rgba(11,122,130,.45)}
+.screen{background:var(--surface);border-radius:28px;overflow:hidden}
+.bar{background:var(--teal);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;font-weight:600}
+.dot{width:32px;height:32px;border-radius:50%;background:var(--sun);display:grid;place-items:center;color:var(--ink);font-weight:800}
+.bar small{display:block;font-weight:400;opacity:.85;font-size:.75rem}
+.chips{display:flex;gap:6px;padding:12px 12px 4px;font-size:.78rem}
+.chips span{padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+.chips span:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px}
+.item{border:1px solid var(--line);border-radius:12px;padding:8px;font-size:.8rem}
+.img{height:70px;border-radius:8px;margin-bottom:6px}
+.i1{background:repeating-linear-gradient(45deg,#0B7A82 0 8px,#F4A62A 8px 16px)}
+.i2{background:repeating-linear-gradient(-45deg,#12262B 0 8px,#0B7A82 8px 16px)}
+.i3{background:repeating-linear-gradient(90deg,#F4A62A 0 8px,#fff 8px 16px)}
+.i4{background:repeating-linear-gradient(0deg,#075A60 0 8px,#F4A62A 8px 16px)}
+.item b{display:block}
+.item span{color:var(--teal-d);font-weight:600}
+.cart{margin:4px 12px 14px;background:var(--sun);color:var(--ink);padding:12px;border-radius:12px;text-align:center;font-weight:700;font-size:.9rem}
+
+section{padding:72px 0}
+.band{background:var(--ink);color:#fff}
+.band p{color:#B9CCCB}
+.sub{color:var(--muted);margin-bottom:36px}
+.band .sub{color:#B9CCCB}
+
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--sun);padding-top:14px;font-size:.98rem;color:#E4EEEE}
+.steps li::before{content:counter(s);display:block;font-family:var(--head);font-size:2rem;font-weight:800;color:var(--sun)}
+.steps b{display:block;color:#fff}
+
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.feat div{padding:26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.feat div:nth-child(3n){border-right:0}
+.feat div:nth-last-child(-n+3){border-bottom:0}
+.feat p{color:var(--muted);font-size:.97rem}
+
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column}
+.plan.top{border:2px solid var(--teal);position:relative}
+.plan .price{font-family:var(--head);font-size:2.2rem;font-weight:800;margin:8px 0 14px}
+.plan .price small{font-size:1rem;font-weight:500;color:var(--muted)}
+.plan ul{padding-left:20px;color:var(--muted);flex:1;margin-bottom:20px}
+.plan li{margin-bottom:6px}
+.tag{position:absolute;top:-13px;left:24px;background:var(--sun);font-size:.8rem;font-weight:700;padding:3px 12px;border-radius:99px}
+
+.phase{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.phase div{border-left:3px solid var(--teal);padding-left:16px}
+.phase p{color:var(--muted);font-size:.96rem}
+
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:10px;color:var(--muted)}
+
+footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .feat,.plans,.phase{grid-template-columns:1fr}
+  .feat div{border-right:0!important;border-bottom:1px solid var(--line)!important}
+  .feat div:last-child{border-bottom:0!important}
+  nav a:not(.btn){display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">Do'konbot</a>
+    <nav>
+      <a href="#qanday">Qanday ishlaydi</a>
+      <a href="#imkoniyat">Imkoniyatlar</a>
+      <a href="#narx">Narxlar</a>
+      <a href="#savol">Savollar</a>
+      <a class="btn" href="#kutish">Ro'yxatga yozilish</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Telegram'da do'koningizni 10 daqiqada oching</h1>
+      <p>Instagram yoki Telegram orqali sotasizmi? Katalog, buyurtmalar va mijozlar bazasi endi chatda emas, bitta tartibli joyda.</p>
+      <div class="cta">
+        <a class="btn" href="#kutish">Birinchilardan bo'ling</a>
+        <a class="btn alt" href="#qanday">Qanday ishlaydi</a>
+      </div>
+      <p class="note">Dasturlash kerak emas. O'zbek va rus tilida.</p>
+    </div>
+    <div class="phone" aria-label="Do'kon botining namunasi">
+      <div class="screen">
+        <div class="bar"><div class="dot">G</div><div>Gulnoza Boutique<small>Telegram do'kon</small></div></div>
+        <div class="chips"><span>Hammasi</span><span>Ko'ylak</span><span>Sumka</span></div>
+        <div class="grid">
+          <div class="item"><div class="img i1"></div><b>Ipak ko'ylak</b><span>189 000 so'm</span></div>
+          <div class="item"><div class="img i2"></div><b>Charm sumka</b><span>245 000 so'm</span></div>
+          <div class="item"><div class="img i3"></div><b>Ro'mol</b><span>79 000 so'm</span></div>
+          <div class="item"><div class="img i4"></div><b>Kamar</b><span>65 000 so'm</span></div>
+        </div>
+        <div class="cart">Savat: 2 ta mahsulot</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="qanday">
+  <div class="wrap">
+    <h2>Beshta qadam, tayyor do'kon</h2>
+    <p class="sub">Kod yozish yo'q. Hammasi telefondan bajariladi.</p>
+    <ol class="steps">
+      <li><b>Ro'yxatdan o'ting</b>Telefon raqam yoki Telegram orqali</li>
+      <li><b>Botingizni ulang</b>BotFather tokenini yo'riqnoma bilan kiriting</li>
+      <li><b>Mahsulot qo'shing</b>Rasm, narx, o'lcham va rang</li>
+      <li><b>To'lovni sozlang</b>Naqd yoki kartaga o'tkazma</li>
+      <li><b>Sotishni boshlang</b>Havolani Instagram'ga joylang</li>
+    </ol>
+  </div>
+</section>
+
+<section id="imkoniyat">
+  <div class="wrap">
+    <h2>Sotuvchi va xaridor uchun nimalar bor</h2>
+    <p class="sub">Daftar, chat va Excel o'rniga bitta tizim.</p>
+    <div class="feat">
+      <div><h3>Mahsulot katalogi</h3><p>Kategoriyalar, 5 tagacha rasm, qoldiq soni va variantlar.</p></div>
+      <div><h3>Buyurtmalar</h3><p>Yangi, tasdiqlandi, yo'lda, yetkazildi. Xaridorga status avtomatik boradi.</p></div>
+      <div><h3>Telegram xabarnoma</h3><p>Yangi buyurtma kelishi bilan telefoningizga xabar tushadi.</p></div>
+      <div><h3>Mijozlar bazasi</h3><p>Ism, telefon, buyurtmalar tarixi va jami xaridi bir joyda.</p></div>
+      <div><h3>Statistika</h3><p>Kunlik va oylik savdo, eng ko'p sotilgan mahsulotlar.</p></div>
+      <div><h3>Promokod va chegirma</h3><p>Doimiy mijozlarni qaytarish uchun oddiy chegirmalar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="narx" style="background:var(--surface)">
+  <div class="wrap">
+    <h2>Narxlar</h2>
+    <p class="sub">Bepul boshlang. O'sganingizda tarifni almashtiring.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Bepul</h3><div class="price">0 $</div>
+        <ul><li>10 tagacha mahsulot</li><li>Oyiga 30 buyurtma</li><li>Naqd va kartaga o'tkazma</li></ul>
+        <a class="btn alt" href="#kutish">Boshlash</a>
+      </div>
+      <div class="plan top">
+        <span class="tag">Ko'pchilik tanlaydi</span>
+        <h3>Standart</h3><div class="price">7–10 $ <small>/ oy</small></div>
+        <ul><li>Cheksiz mahsulot va buyurtma</li><li>Mijozlar bazasi</li><li>Click va Payme (tez orada)</li></ul>
+        <a class="btn" href="#kutish">Kutish ro'yxati</a>
+      </div>
+      <div class="plan">
+        <h3>Pro</h3><div class="price">15–20 $ <small>/ oy</small></div>
+        <ul><li>Statistika</li><li>Promokod va chegirmalar</li><li>Bir nechta xodim</li></ul>
+        <a class="btn alt" href="#kutish">Kutish ro'yxati</a>
+      </div>
+    </div>
+    <p class="note">Narxlar taxminiy va ishga tushirishdan oldin o'zgarishi mumkin.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Yo'l xaritasi</h2>
+    <p class="sub">Avval oddiy va ishonchli, keyin murakkabroq.</p>
+    <div class="phase">
+      <div><h3>1-bosqich: MVP</h3><p>Bot, katalog, savat, buyurtmalar, naqd va kartaga o'tkazma. Sotuvchi paneli.</p></div>
+      <div><h3>2-bosqich: To'lovlar</h3><p>Click va Payme integratsiyasi, to'lov holati buyurtma bilan avtomatik bog'lanadi.</p></div>
+      <div><h3>3-bosqich: Kengayish</h3><p>Uzum to'lovi, statistika, promokodlar va obuna to'lovi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="kutish">
+  <div class="wrap">
+    <h2>Ishga tushganda birinchilardan biri bo'ling</h2>
+    <p class="sub">Kutish ro'yxatiga yozilganlarga dastlabki oylar bepul beriladi.</p>
+    <a class="btn" style="background:var(--sun);border-color:var(--sun);color:var(--ink)" href="https://t.me/SIZNING_KANALINGIZ">Telegram'da yozish</a>
+    <p class="note" style="color:#B9CCCB">Havolani o'zingizning Telegram kanal yoki akkauntingizga almashtiring.</p>
+  </div>
+</section>
+
+<section id="savol">
+  <div class="wrap">
+    <h2>Ko'p so'raladigan savollar</h2>
+    <details><summary>Menga IP (yakka tadbirkor) maqomi kerakmi?</summary>
+      <p>Naqd va kartaga o'tkazma bilan sotish uchun kerak emas. Click, Payme va Uzum bilan ulanish uchun ularning o'z shartlari bo'yicha hujjat kerak bo'lishi mumkin.</p></details>
+    <details><summary>Pul kimga tushadi?</summary>
+      <p>To'g'ridan-to'g'ri sizga. Platforma xaridor to'lovidan ulush olmaydi.</p></details>
+    <details><summary>Xaridor ilova yuklab olishi kerakmi?</summary>
+      <p>Yo'q. Hammasi Telegram ichida, bot va Mini App orqali ishlaydi.</p></details>
+    <details><summary>Bot tokenim xavfsizmi?</summary>
+      <p>Tokenlar shifrlangan holda saqlanadi, do'konlar ma'lumoti bir-biridan ajratilgan.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Do'konbot</span>
+    <span>O'zbekistondagi kichik sotuvchilar uchun</span>
+  </div>
+</footer>
+</body>
+</html>
